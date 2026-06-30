@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>제2편 · 오프닝</title>
+<style>
+  :root{--bg:#0c0e13;--panel:#151823;--line:#2a3040;--ink:#e9ecf2;--muted:#8b93a6;
+    --mina:#5fb4ff;--kaguya:#ff9ecf;--gold:#ffd54a;}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:radial-gradient(130% 100% at 50% 0%,#161b27 0%,var(--bg) 60%);color:var(--ink);
+    font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+    display:flex;flex-direction:column;align-items:center;height:100%;overflow:hidden;}
+  #top{width:100%;max-width:720px;padding:12px 18px 8px;text-align:center}
+  #top h1{margin:0;font-size:15px;letter-spacing:4px;color:#dfe3ea;font-weight:700}
+  #top .sub{font-size:11.5px;color:var(--muted);margin-top:3px;letter-spacing:2px}
+  #stage{width:100%;max-width:720px;flex:1;display:flex;flex-direction:column;min-height:0;padding:0 14px 10px;cursor:pointer}
+  #log{flex:1;overflow-y:auto;padding:10px 4px 6px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+  .row{display:flex}.row.L{justify-content:flex-start}.row.R{justify-content:flex-end}.row.C{justify-content:center}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .narr{align-self:stretch;padding:4px 6px 4px 16px;border-left:3px solid rgba(139,147,166,.5);
+        color:#c6cdda;font-style:italic;line-height:1.78;font-size:15px;white-space:pre-wrap;animation:rise .22s ease}
+  .bubble{position:relative;max-width:82%;background:var(--panel);border:1px solid var(--line);
+          border-left:4px solid var(--line);border-radius:12px;padding:10px 14px;animation:rise .22s ease}
+  .row.R .bubble{border-left:1px solid var(--line);border-right:4px solid var(--line)}
+  .bubble .name{font-size:12px;font-weight:800;margin-bottom:3px}
+  .bubble .txt{font-size:15px;line-height:1.65;color:#eef1f6;white-space:pre-wrap}
+  .rules{align-self:stretch;background:#141a26;border:1px solid #2e3a50;border-radius:12px;padding:13px 16px;
+         line-height:1.7;font-size:13px;color:#cfd6e4;white-space:pre-wrap;animation:rise .22s ease}
+  .rules .rtag{display:block;font-size:12.5px;font-weight:800;color:var(--gold);margin-bottom:6px;letter-spacing:1px}
+  #hint{height:22px;text-align:center;color:var(--muted);font-size:12px;padding-top:2px;user-select:none;animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:.9}}
+</style>
+</head>
+<body>
+  <div id="top"><h1>OPENING</h1><div class="sub">제 2 편 · 오프닝</div></div>
+  <div id="stage"><div id="log"></div><div id="hint">▼ 클릭하여 계속</div></div>
+<script>
+const STORY=[
+ {rules:{t:"📖 낭독 안내", b:"· 나레이션(기울임 글씨)은 카자마 미나토 역이 낭독해 주세요.\n· 대사는 각 인물이 읽어 주세요."}},
+ {n:"한 해의 절반 이상이 지나가고, 계절은 바뀐다. 가로수의 색이 초록에서 빨강, 그리고 갈색으로 변해가고 있었다."},
+ {n:"쌀쌀해지기 시작한 바람이 『나가부츠』 사무소의 문을 덜컹덜컹 흔든다. 하지만, 그 안은 평소와 같이 어수선한 상태였다."},
+ {n:"높이 쌓인 서류. 어질러진 사무용품에, 먹다 남은 과자 부스러기."},
+ {n:"그리고, 책상에 엎어져 있는, 그녀의 모습."},
+ {s:"카자마 미나토", t:"…의뢰서 분류랑, 경찰 보고, 게다가 방 청소랑 간식까지 사오라니…… 거기다 기한은 오늘..? 악마냐고―!!!"},
+ {n:"나는 마침내 폭발해서, 들고 있던 서류를 허공에 내던졌다. 서류는 클립으로 집혀 있었기에, 생각보다 예쁘게 흩날리지 않고 그대로 포물선을 그리며 내 머리 위로 떨어진다. ……."},
+ {n:"책장 앞에서 자료를 읽고 있던 토오루 씨가 시선을 보내자, 나는 주뼛주뼛 떨어진 자료를 주워 모은다."},
+ {n:"나는, 반년하고도 조금 더, 조수로서의 교육을 토오루 씨에게 받고 있었다. 처음에는, 토오루 씨가 무섭고 요령 없는 사람이라고 생각했지만, 일단 그와 터놓고 지내보니, 그는 그저 상냥한 사람이었다. 그의 지도 덕분에, 나는 기초적인 건 대충 할 수 있게 되었지만……"},
+ {n:"그 뒤에 기다리고 있던 것은 잡일 지옥이었다."},
+ {s:"카자마 미나토", t:"애초에 뭐야 청소랑 장보기는! 직접 하라고요 직접!!"},
+ {n:"탐정의 이상형과는 거리가 먼, 수수한 사무 작업. 화려한 추리도, 스릴 넘치는 현장 수사도 없다."},
+ {n:"나에게 배정되는 건, 데이터 정리에 장보기, 청소, 커피 타오기. 조수 교육을 받던 시절이 훨씬 더 탐정 활동을 했었을 거야."},
+ {n:"탐정인 그들에게 들리지 않도록, 혼자 투덜거린다. 이래선 스파이 활동이고 뭐고 없다. 일하느라 벅차서, 그들의 정보도 신용도 얻을 수 없지 않은가."},
+ {n:"그런 꼴을 보다 못했는지, 소파에 누워 과자를 우물거리던 인물이 말을 건다."},
+ {s:"츠키시로 카구야", t:"어머, 눈이 안 보이는 날 위해 다녀오겠다고 말한 건 당신 아니었어?"},
+ {s:"카자마 미나토", t:"으으으…! 츠키시로 씨는 평범하게 사람 피해서 걷잖아요!"},
+ {s:"츠키시로 카구야", t:"나도 응석을 부리고 싶을 때가 있거든. 부탁할게. 서류 업무도 말이야. 후훗."},
+ {n:"그녀의 이름은 「츠키시로 카구야」. 『초 감각』의 이능을 가진 탐정이며, 과자 부스러기를 소파에 질질 흘리는 장본인이다."},
+ {s:"츠키시로 카구야", t:"오늘은 카쵸우도 없으니까, 당신이 힘내는 수밖에 없겠네?"},
+ {n:"카쵸우 씨는 또 한 명의 탐정이다. 그는 의사소통을 어려워하지만, 운이 좋으면 거들어주기도 한다."},
+ {n:"하지만 유감스럽게도 그는 오늘, 의뢰 때문에 외출 중이다. 그리고 토오루 씨는 자기 일은 전부 스스로 해내는 대신 남을 도와주지는 않는다."},
+ {n:"즉, 혼자서 할 수밖에 없는 것이다."},
+ {s:"카자마 미나토", t:"최악이다…"},
+ {s:"츠키시로 카구야", t:"잘됐네, 탐정 조수가 돼서. 당신 소원이 이루어진 거잖아."},
+ {s:"카자마 미나토", t:"탐정 조수가 돼서 참~ 기쁘네요~"},
+ {s:"츠키시로 카구야", t:"자, 그럼 탐정 조수 씨. 앞으로도 잘 부탁해."},
+ {n:"그녀는 그렇게 말하고, 다시 과자를 한 손에 들고 TV로 향한다. ……최근 그녀의 취미인 듯하다."},
+ {n:"보이지 않을 텐데 싶지만, 소리를 들으며 즐기고 있다는 것이다."},
+ {n:"TV 속에서는, 생방송으로 여러 연예인의 화려한 삶이 이야기되고 있었다. 나도 저런 생활을 하고 싶다고 생각하며, 다음 서류로 손을 뻗는다."},
+ {n:"그 서류는 한 통의 의뢰서였다."},
+ {n:"의뢰인은 지방의 극장 관계자. 범행 예고가 있었으니, 해결해 주었으면 한다는 것이다. 본래라면 탐정 누군가가 대응해야 하겠지만, 마침 그날은 탐정 전원에게 스케줄이 잡혀 있다. 거절하려고 했을 때…… 내 머리에 나쁜 생각이 스친다."},
+ {n:"범행 예고 따위, 거의 9할이 장난이다. 위험성도 그리 없다."},
+ {n:"하지만, 만약 내가 보란 듯이 해결한다면? 탐정들은 나를 다시 보겠지. 실적을 내면 앞으로, 탐정들의 조사에 동행시켜 줄지도 모른다!"},
+ {s:"카자마 미나토", t:"잠깐, 보러 가는 것 정도라면…… 괜찮겠지?"},
+ {n:"가슴 깊은 곳이 술렁거리는 것을 억누르며, 나는 살짝 의뢰서를 품속에 챙겨 넣었다."},
+ {n:"이렇게 해서, 나의 『탐정으로서의 첫 의뢰』가 막이 올랐지만―― 어둠 속에서 지켜보고 있는 이가 있었으니……."},
+ {s:"츠키시로 카구야", t:"어머… 말도 없이… 어쩔 수 없네요… 재미있을 거 같으니까 일단 조용히 지켜볼게요."},
+];
+const SPK={
+ "카자마 미나토":{c:"var(--mina)",side:"L"},
+ "츠키시로 카구야":{c:"var(--kaguya)",side:"R"},
+};
+function spk(n){ return SPK[n]||{c:"#b8c0cc",side:"C"}; }
+const log=document.getElementById('log'),stage=document.getElementById('stage'),hint=document.getElementById('hint');
+let i=0,done=false;
+function el(t,a){const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function add(n){log.appendChild(n);log.scrollTop=log.scrollHeight;}
+function narr(t){const d=el('div',{class:'narr'});d.appendChild(document.createTextNode(t));add(d);}
+function dlg(name,text){const s=spk(name);const row=el('div',{class:'row '+s.side});const b=el('div',{class:'bubble'});b.style.borderColor=s.c;
+  const nm=el('div',{class:'name'});nm.style.color=s.c;nm.textContent=name;const tx=el('div',{class:'txt'});tx.textContent=text;
+  b.appendChild(nm);b.appendChild(tx);row.appendChild(b);add(row);}
+function rulesBox(o){const d=el('div',{class:'rules'});const tg=el('span',{class:'rtag'});tg.textContent=o.t;d.appendChild(tg);d.appendChild(document.createTextNode(o.b));add(d);}
+function renderStep(s){ if(s.rules)rulesBox(s.rules); else if(s.n!=null)narr(s.n); else dlg(s.s,s.t); }
+function showNext(){
+  const row=el('div',{class:'row C'});const nb=el('button',{});nb.textContent='📄 개인 핸드아웃 →';
+  nb.style.cssText='margin-top:6px;background:linear-gradient(180deg,#243047,#1a2235);border:1px solid var(--gold);color:var(--gold);font-weight:800;padding:12px 24px;border-radius:11px;cursor:pointer;font-family:inherit;font-size:14px';
+  nb.addEventListener('click',ev=>{ev.stopPropagation();window.location.href='https://anjaeheung.github.io/ep2-handout/';});
+  row.appendChild(nb);add(row);
+}
+function advance(){
+  if(done)return;
+  if(i>=STORY.length){done=true;hint.style.display='none';return;}
+  renderStep(STORY[i]); i++;
+  if(i>=STORY.length){ done=true; hint.style.display='none'; showNext(); }
+}
+stage.addEventListener('click',e=>{if(e.target.closest('button'))return;advance();});
+advance();
+</script>
+</body>
+</html>
